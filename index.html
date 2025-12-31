@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy New Year</title>
+  <meta name="description" content="A New Year message made with love." />
+  <style>
+    :root{
+      --bg1:#0b1020;
+      --bg2:#140a2e;
+      --card:rgba(255,255,255,.08);
+      --text:rgba(255,255,255,.92);
+      --muted:rgba(255,255,255,.70);
+      --accent:#ff4fd8;
+      --accent2:#6cf0ff;
+      --gold:#ffd36a;
+      --shadow: 0 20px 60px rgba(0,0,0,.35);
+      --radius: 22px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(1000px 700px at 20% 20%, rgba(108,240,255,.18), transparent 60%),
+        radial-gradient(900px 650px at 80% 30%, rgba(255,79,216,.16), transparent 60%),
+        radial-gradient(900px 650px at 50% 90%, rgba(255,211,106,.12), transparent 60%),
+        linear-gradient(160deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+    }
+
+    .wrap{
+      width:min(980px, 92vw);
+      margin: 0 auto;
+      padding: 28px 0 64px;
+      position:relative;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      margin-bottom:18px;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:999px;
+      background:linear-gradient(90deg, rgba(255,79,216,.18), rgba(108,240,255,.14));
+      border:1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(10px);
+    }
+
+    .badge .dot{
+      width:10px;height:10px;border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, #fff, var(--accent));
+      box-shadow: 0 0 16px rgba(255,79,216,.6);
+    }
+
+    .controls{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    button{
+      border:1px solid rgba(255,255,255,.16);
+      background:rgba(255,255,255,.08);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:999px;
+      cursor:pointer;
+      transition:.2s ease;
+      box-shadow: 0 8px 25px rgba(0,0,0,.18);
+      backdrop-filter: blur(10px);
+      font-weight:600;
+      font-family: inherit;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+    }
+    button:hover{ transform: translateY(-1px); background:rgba(255,255,255,.12); }
+    button:active{ transform: translateY(0px); }
+
+    .icon{
+      width:18px;height:18px;
+      display:inline-block;
+      flex:0 0 auto;
+      opacity:.95;
+    }
+    .icon path{ fill: rgba(255,255,255,.92); }
+
+    .hero{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:18px;
+      align-items:stretch;
+      margin-top:12px;
+    }
+    @media (max-width: 850px){
+      .hero{ grid-template-columns: 1fr; }
+      header{ flex-direction:column; align-items:flex-start; }
+      .controls{ width:100%; justify-content:flex-start; }
+    }
+
+    .card{
+      background:linear-gradient(180deg, var(--card), rgba(255,255,255,.05));
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:var(--radius);
+      box-shadow: var(--shadow);
+      padding:22px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .glow{
+      position:absolute;
+      inset:-80px -120px auto auto;
+      width:260px;height:260px;border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,79,216,.65), transparent 60%);
+      filter: blur(14px);
+      opacity:.5;
+      pointer-events:none;
+    }
+
+    .title{
+      font-size: clamp(28px, 3.6vw, 46px);
+      line-height:1.05;
+      margin:0 0 10px 0;
+      letter-spacing:-0.02em;
+    }
+
+    .subtitle{
+      margin:0 0 18px 0;
+      color:var(--muted);
+      font-size: clamp(14px, 1.6vw, 18px);
+    }
+
+    .highlight{
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+      font-weight:800;
+    }
+
+    .note{
+      border-left: 3px solid rgba(255,211,106,.8);
+      padding: 10px 12px;
+      margin: 14px 0 0;
+      background: rgba(255,211,106,.07);
+      border-radius: 14px;
+      color: rgba(255,255,255,.86);
+    }
+
+    .countWrap{ display:flex; flex-direction:column; gap:14px; }
+    .countTitle{
+      font-weight:800;
+      font-size:18px;
+      margin:0;
+      color:rgba(255,255,255,.9);
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .countGrid{ display:grid; grid-template-columns: repeat(4, 1fr); gap:10px; }
+    .tile{
+      padding:14px 12px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
+      text-align:center;
+    }
+
+    .num{ font-size: clamp(20px, 3.2vw, 32px); font-weight:900; letter-spacing:-0.02em; }
+    .lbl{ margin-top:4px; font-size:12px; color:var(--muted); letter-spacing:.08em; text-transform:uppercase; }
+
+    .small{ color:var(--muted); font-size:13px; line-height:1.5; margin:0; }
+
+    .footer{
+      margin-top:18px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .chips{ display:flex; flex-wrap:wrap; gap:8px; }
+    .chip{
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+    }
+    .chip .icon{ width:16px; height:16px; opacity:.9; }
+
+    /* Love box */
+    .loveBoxTitle{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin:0 0 10px 0;
+      font-size:20px;
+      font-weight:900;
+      letter-spacing:-0.01em;
+    }
+    .loveText{
+      margin:0;
+      color: rgba(255,255,255,.84);
+      line-height:1.8;
+      font-size: 14px;
+      white-space: pre-line;
+    }
+    .fullRow{ grid-column: 1 / -1; }
+
+    /* Modal */
+    .modalBack{
+      position:fixed;
+      inset:0;
+      background: rgba(0,0,0,.55);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:16px;
+      z-index:30;
+    }
+    .modal{
+      width:min(680px, 96vw);
+      background: linear-gradient(180deg, rgba(20,10,46,.92), rgba(11,16,32,.92));
+      border:1px solid rgba(255,255,255,.14);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding:18px;
+      position:relative;
+      overflow:hidden;
+    }
+    .modal h2{ margin:6px 0 8px; font-size:22px; display:flex; align-items:center; gap:10px; }
+    .modal p{ margin:0 0 10px; color: rgba(255,255,255,.82); line-height:1.7; }
+
+    .closeX{
+      position:absolute;
+      top:10px;
+      right:10px;
+      width:40px;height:40px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.08);
+      cursor:pointer;
+      font-size:18px;
+      z-index:5;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    /* Confetti canvas */
+    canvas#confetti{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:20;
+    }
+
+    /* Sparkle stars */
+    .stars{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      border-radius: var(--radius);
+    }
+    .star{
+      position:absolute;
+      width:6px;height:6px;
+      background: radial-gradient(circle at 30% 30%, #fff, rgba(255,255,255,0));
+      opacity:.55;
+      animation: twinkle 3.2s infinite ease-in-out;
+      filter: drop-shadow(0 0 10px rgba(255,255,255,.25));
+    }
+    @keyframes twinkle{
+      0%,100%{ transform:scale(.6); opacity:.25; }
+      50%{ transform:scale(1.15); opacity:.7; }
+    }
+
+    /* Floating SVG hearts in popup */
+    .heart {
+      position: absolute;
+      width:20px;
+      height:20px;
+      animation: floatUp 4s linear forwards;
+      opacity: 0.9;
+      pointer-events:none;
+      filter: drop-shadow(0 10px 18px rgba(255,79,216,.18));
+    }
+    .heart path{ fill: rgba(255,79,216,.95); }
+    @keyframes floatUp {
+      from { transform: translateY(0) scale(1); opacity: 1; }
+      to { transform: translateY(-120px) scale(1.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+
+  <div class="wrap">
+    <header>
+      <div class="badge">
+        <span class="dot"></span>
+        <span id="yearLabel">Happy New Year</span>
+      </div>
+
+      <div class="controls">
+        <button id="btnSurprise" type="button">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 8H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zm-.4 2L12 14.9 4.4 10h15.2z"/>
+          </svg>
+          Open my love note
+        </button>
+
+        <button id="btnConfetti" type="button">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 2l8 8-2 2L2 4l2-2zm10 10l8 8-2 2-8-8 2-2zM12 2l10 10-10 10L2 12 12 2z"/>
+          </svg>
+          Confetti
+        </button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="card">
+        <div class="glow"></div>
+        <div class="stars" id="stars"></div>
+
+        <h1 class="title">
+          To <span class="highlight" id="gfName">MJ</span>,<br/>
+          cheers to <span class="highlight" id="newYear">2026</span>
+          <span aria-hidden="true" style="display:inline-block;vertical-align:middle;margin-left:8px;">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M12 21s-7.2-4.4-9.8-8.7C.4 9.2 2 6 5.5 5.2 7.6 4.7 9.4 5.6 12 7.9c2.6-2.3 4.4-3.2 6.5-2.7C22 6 23.6 9.2 21.8 12.3 19.2 16.6 12 21 12 21z"/>
+            </svg>
+          </span>
+        </h1>
+
+        <p class="subtitle" id="mainLine">Another year, another chance to love you even better.</p>
+
+        <div class="note" id="noteLine">MJ, you are my safe place, my smile, and my favorite part of every day.</div>
+
+        <div class="footer">
+          <div class="chips">
+            <span class="chip">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21s-7.2-4.4-9.8-8.7C.4 9.2 2 6 5.5 5.2 7.6 4.7 9.4 5.6 12 7.9c2.6-2.3 4.4-3.2 6.5-2.7C22 6 23.6 9.2 21.8 12.3 19.2 16.6 12 21 12 21z"/>
+              </svg>
+              Love
+            </span>
+            <span class="chip">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2a9.9 9.9 0 0 0-9.4 6.8A7 7 0 0 1 12 22a9.9 9.9 0 0 0 9.4-13.2A10 10 0 0 0 12 2z"/>
+              </svg>
+              Memories
+            </span>
+            <span class="chip">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2l2.2 6.6H21l-5.4 3.9L17.8 20 12 15.9 6.2 20l2.2-7.5L3 8.6h6.8L12 2z"/>
+              </svg>
+              New beginnings
+            </span>
+          </div>
+          <div>Made with love by <span class="highlight" id="myName">Mian Talal</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="countWrap">
+          <p class="countTitle">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 11h-6V11h4V6h2z"/>
+            </svg>
+            Countdown to New Year
+          </p>
+
+          <div class="countGrid">
+            <div class="tile"><div class="num" id="d">--</div><div class="lbl">Days</div></div>
+            <div class="tile"><div class="num" id="h">--</div><div class="lbl">Hours</div></div>
+            <div class="tile"><div class="num" id="m">--</div><div class="lbl">Minutes</div></div>
+            <div class="tile"><div class="num" id="s">--</div><div class="lbl">Seconds</div></div>
+          </div>
+
+          <p class="small" id="countMsg">
+            When the clock hits midnight, I want you to know: I choose you - again and again.
+          </p>
+        </div>
+      </div>
+
+      <div class="card fullRow">
+        <h3 class="loveBoxTitle">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21s-7.2-4.4-9.8-8.7C.4 9.2 2 6 5.5 5.2 7.6 4.7 9.4 5.6 12 7.9c2.6-2.3 4.4-3.2 6.5-2.7C22 6 23.6 9.2 21.8 12.3 19.2 16.6 12 21 12 21z"/>
+          </svg>
+          My Love For You
+        </h3>
+        <p class="loveText" id="loveBoxText"></p>
+      </div>
+    </section>
+  </div>
+
+  <div class="modalBack" id="modalBack" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="closeX" id="closeModal" aria-label="Close">?</button>
+
+      <h2>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 8H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zm-.4 2L12 14.9 4.4 10h15.2z"/>
+        </svg>
+        My love note to you
+      </h2>
+
+      <p id="loveNote"></p>
+
+      <p>
+        In <span class="highlight" id="ny2">2026</span>, I hope we laugh more, smile more,
+        and keep building beautiful memories together.
+      </p>
+
+      <p><strong>Happy New Year, my love.</strong></p>
+
+      <p style="margin-top:12px;font-size:15px;color:rgba(255,255,255,.85)">
+        Forever yours,<br/>
+        <span class="highlight">Mian Talal</span>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const YOUR_NAME = "Mian Talal";
+    const GIRLFRIEND_NAME = "MJ";
+
+    const LOVE_NOTE =
+      "MJ, as this year ends, I want you to know that choosing you was the best decision of my life. " +
+      "Through every smile, every moment, and every memory, my heart has always been yours. " +
+      "In this new year, I promise to love you harder, care for you deeper, and stand by you always.";
+
+    const LOVE_BOX_LETTER =
+`Hi MJ. I hope you are doing well, my love. This page is for you - my Jay.
+
+Since the moment you came into my life, something in me has felt lighter. I feel cared for, yes, but more than that, I feel calm. There is a peace I cannot fully explain, and somehow your presence brings it.
+
+Maybe to you I am just a guy who showed up and started liking you, and I understand that. But the truth is: my feelings for you are real, and they are deep. Even if we are still learning each other, I am not here to rush you or push you. You deserve time. You deserve comfort. You deserve a choice that feels right, and whatever you choose, my respect and my love for you will not turn into bitterness.
+
+What I love is not only how beautiful you look (even though you truly are). It is who you are. The softness in you. Your calm energy. Your personality. Your voice. Your eyes. That smile that honestly makes my heart shake. And yes, your burkha collection is honestly special to me too. Everything about you feels rare.
+
+So here is the simplest truth: I love you in a way that does not stop at the edge of "enough." I love you past the moon, beyond the stars, and further than forever. I love you as far as the universe can stretch. In every galaxy where love exists - that is where my love reaches.
+
+I love you deeper than oceans, higher than skies, and longer than time can measure. In every lifetime, in every version of this world, I would still find a way to love you.
+
+I love you more than cookies belong with milk. More than the sun belongs to the day. More than Wi-Fi feels necessary on a rainy night. More than anything that makes sense.
+
+And above all, MJ, I love you with my whole heart.`;
+
+    function nextNewYearDate(){
+      const now = new Date();
+      const nextYear = now.getFullYear() + 1;
+      return new Date(nextYear, 0, 1, 0, 0, 0);
+    }
+
+    const ny = nextNewYearDate().getFullYear();
+    document.getElementById("yearLabel").textContent = `Happy New Year ${ny}`;
+    document.getElementById("newYear").textContent = ny;
+    document.getElementById("ny2").textContent = ny;
+    document.getElementById("myName").textContent = YOUR_NAME;
+    document.getElementById("gfName").textContent = GIRLFRIEND_NAME;
+    document.getElementById("loveBoxText").textContent = LOVE_BOX_LETTER;
+
+    (function makeStars(){
+      const box = document.getElementById("stars");
+      const n = 18;
+      for(let i=0;i<n;i++){
+        const s = document.createElement("div");
+        s.className="star";
+        s.style.left = (Math.random()*100)+"%";
+        s.style.top = (Math.random()*100)+"%";
+        s.style.animationDelay = (Math.random()*3)+"s";
+        s.style.transform = `scale(${0.6 + Math.random()*1.2})`;
+        box.appendChild(s);
+      }
+    })();
+
+    const target = nextNewYearDate();
+    const elD = document.getElementById("d");
+    const elH = document.getElementById("h");
+    const elM = document.getElementById("m");
+    const elS = document.getElementById("s");
+    const msg = document.getElementById("countMsg");
+
+    function pad2(x){ return String(x).padStart(2,"0"); }
+
+    function tick(){
+      const now = new Date();
+      let diff = target - now;
+      if(diff <= 0){
+        elD.textContent = "00";
+        elH.textContent = "00";
+        elM.textContent = "00";
+        elS.textContent = "00";
+        msg.innerHTML = `It is New Year ${target.getFullYear()} - and I am thinking of you.`;
+        startConfetti(2400);
+        return;
+      }
+      const sec = Math.floor(diff/1000);
+      const days = Math.floor(sec / 86400);
+      const hours = Math.floor((sec % 86400) / 3600);
+      const mins = Math.floor((sec % 3600) / 60);
+      const secs = sec % 60;
+
+      elD.textContent = pad2(days);
+      elH.textContent = pad2(hours);
+      elM.textContent = pad2(mins);
+      elS.textContent = pad2(secs);
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    const modalBack = document.getElementById("modalBack");
+    const loveEl = document.getElementById("loveNote");
+    let typingTimer = null;
+
+    function startTypewriter(){
+      if(typingTimer) clearTimeout(typingTimer);
+      loveEl.textContent = "";
+      let i = 0;
+      function type(){
+        if(i < LOVE_NOTE.length){
+          loveEl.textContent += LOVE_NOTE.charAt(i);
+          i++;
+          typingTimer = setTimeout(type, 30);
+        }
+      }
+      type();
+    }
+
+    document.getElementById("btnSurprise").addEventListener("click", () => {
+      modalBack.style.display = "flex";
+      modalBack.setAttribute("aria-hidden","false");
+      startConfetti(1400);
+      startTypewriter();
+    });
+
+    document.getElementById("closeModal").addEventListener("click", () => {
+      modalBack.style.display = "none";
+      modalBack.setAttribute("aria-hidden","true");
+    });
+
+    modalBack.addEventListener("click", (e) => {
+      if(e.target === modalBack){
+        modalBack.style.display = "none";
+        modalBack.setAttribute("aria-hidden","true");
+      }
+    });
+
+    function heartSVG(){
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox","0 0 24 24");
+      svg.classList.add("heart");
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d","M12 21s-7.2-4.4-9.8-8.7C.4 9.2 2 6 5.5 5.2 7.6 4.7 9.4 5.6 12 7.9c2.6-2.3 4.4-3.2 6.5-2.7C22 6 23.6 9.2 21.8 12.3 19.2 16.6 12 21 12 21z");
+      svg.appendChild(path);
+      return svg;
+    }
+
+    function hearts(){
+      const modal = document.querySelector(".modal");
+      if(!modal) return;
+      const h = heartSVG();
+      h.style.left = (Math.random()*80 + 10) + "%";
+      h.style.bottom = "10px";
+      modal.appendChild(h);
+      setTimeout(() => h.remove(), 4000);
+    }
+
+    setInterval(() => {
+      if(modalBack.style.display === "flex") hearts();
+    }, 600);
+
+    document.getElementById("btnConfetti").addEventListener("click", () => startConfetti(2000));
+
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+    let W, H, pieces = [], animId = null;
+
+    function resize(){
+      W = canvas.width = window.innerWidth * devicePixelRatio;
+      H = canvas.height = window.innerHeight * devicePixelRatio;
+      ctx.setTransform(1,0,0,1,0,0);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    function rand(min,max){ return Math.random()*(max-min)+min; }
+
+    function startConfetti(durationMs){
+      const count = 220;
+      const now = performance.now();
+      const end = now + durationMs;
+
+      pieces = Array.from({length: count}, () => ({
+        x: rand(0, W),
+        y: rand(-H*0.2, 0),
+        vx: rand(-1.5, 1.5) * devicePixelRatio,
+        vy: rand(2.0, 5.0) * devicePixelRatio,
+        s: rand(4, 10) * devicePixelRatio,
+        r: rand(0, Math.PI*2),
+        vr: rand(-0.12, 0.12),
+        c: [ "rgba(255,79,216,.85)", "rgba(108,240,255,.85)", "rgba(255,211,106,.9)", "rgba(255,255,255,.85)" ][Math.floor(Math.random()*4)]
+      }));
+
+      if(animId) cancelAnimationFrame(animId);
+
+      function frame(t){
+        ctx.clearRect(0,0,W,H);
+        for(const p of pieces){
+          p.x += p.vx;
+          p.y += p.vy;
+          p.r += p.vr;
+
+          if(p.y > H + 20) p.y = rand(-40, -10);
+          if(p.x < -20) p.x = W + 20;
+          if(p.x > W + 20) p.x = -20;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.r);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.s/2, -p.s/2, p.s, p.s*0.6);
+          ctx.restore();
+        }
+
+        if(t < end){
+          animId = requestAnimationFrame(frame);
+        }else{
+          ctx.clearRect(0,0,W,H);
+          animId = null;
+        }
+      }
+      animId = requestAnimationFrame(frame);
+    }
+  </script>
+</body>
+</html>
